@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Old Youngs · Trade Sales Deck v02</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+@font-face { font-family: 'Bureau Grot'; src: url('Assets/Bureau Grot/BureauGrot-Book.otf') format('opentype'); font-weight: 400; }
+@font-face { font-family: 'Bureau Grot'; src: url('Assets/Bureau Grot/BureauGrot-Medium.otf') format('opentype'); font-weight: 600; }
+@font-face { font-family: 'Bureau Grot'; src: url('Assets/Bureau Grot/BureauGrot-Bold.otf') format('opentype'); font-weight: 700; }
+@font-face { font-family: 'Bureau Grot'; src: url('Assets/Bureau Grot/BureauGrot-Black.otf') format('opentype'); font-weight: 900; }
+@font-face { font-family: 'Bureau Grot Condensed'; src: url('Assets/Bureau Grot/BureauGrot-CondensedBold.otf') format('opentype'); font-weight: 700; }
+
+:root {
+  --black:#1a1a1a; --charcoal:#313131; --dark:#393939; --orange:#F36E33; --oy-gold:#D4A373;
+  --chalk:#F4F1EA; --linen:#EAE6DF; --paper:#f9f7f2; --border:#D5CFCA; --muted:#686763;
+  --green:#749B8E; --botanical:#3A5F45; --pav:#C9736A; --hospitality:#C9736A; --gp:#2D7A3A;
+  --head:'Bureau Grot','Arial Narrow',Arial,sans-serif; --cond:'Bureau Grot Condensed','Arial Narrow',Arial,sans-serif; --body:'Inter',Arial,sans-serif;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+html, body { width:100%; height:100%; background:#0f0f0f; overflow:hidden; font-family:var(--body); color:var(--charcoal); }
+#deck { width:1440px; height:900px; max-width:100vw; max-height:100vh; margin:auto; position:absolute; inset:0; overflow:hidden; background:var(--paper); box-shadow:0 30px 90px rgba(0,0,0,.35); }
+.slide { position:absolute; inset:0; width:100%; height:100%; padding:58px 72px 62px; opacity:0; pointer-events:none; transition:opacity .28s ease; overflow:hidden; background:var(--paper); }
+.slide.active { opacity:1; pointer-events:auto; }
+.dark { background:var(--black); color:#fff; }
+.dark::before { content:""; position:absolute; inset:0; opacity:.18; background: radial-gradient(circle at 20% 10%, rgba(243,110,51,.18), transparent 30%), radial-gradient(circle at 80% 80%, rgba(212,163,115,.12), transparent 28%), linear-gradient(135deg, rgba(255,255,255,.045) 0 1px, transparent 1px 18px); }
+.noise::after { content:""; position:absolute; inset:0; opacity:.05; pointer-events:none; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.slide > * { position:relative; z-index:2; }
+h1,h2,h3,.display { font-family:var(--head); text-transform:uppercase; letter-spacing:.018em; }
+h1 { font-size:64px; line-height:.92; font-weight:900; }
+h2 { font-size:34px; line-height:1; font-weight:800; }
+p { font-size:17px; line-height:1.45; }
+.kicker,.label,.footer,.counter,.smallcaps { font-family:var(--body); text-transform:uppercase; letter-spacing:.16em; font-weight:700; font-size:11px; }
+.muted { color:var(--muted); }
+.dark .muted { color:rgba(255,255,255,.62); }
+.progress { position:absolute; top:0; left:0; height:4px; width:20%; background:var(--orange); z-index:50; transition:width .2s, background .2s; }
+.nav-left,.nav-right { position:absolute; top:0; height:100%; z-index:40; } .nav-left{left:0;width:30%;cursor:w-resize} .nav-right{right:0;width:70%;cursor:e-resize}
+.footer-ui { position:absolute; left:72px; right:72px; bottom:28px; display:flex; justify-content:space-between; align-items:center; z-index:5; }
+.footer,.counter { font-size:10px; color:rgba(49,49,49,.58); } .dark .footer,.dark .counter{color:rgba(255,255,255,.5)}
+.perf-bottom::after { content:''; position:absolute; left:0; right:0; bottom:-1px; height:28px; background:var(--paper); mask-image:radial-gradient(circle at 8px -4px, transparent 8px, white 8px); mask-size:16px 16px; mask-repeat:repeat-x; -webkit-mask-image:radial-gradient(circle at 8px -4px, transparent 8px, white 8px); -webkit-mask-size:16px 16px; -webkit-mask-repeat:repeat-x; opacity:1; z-index:3; }
+/* Slide 1 */
+.hero-grid { height:100%; display:grid; grid-template-columns: 1.05fr .95fr; align-items:center; gap:34px; }
+.hero-logo { width:520px; max-width:100%; filter:drop-shadow(0 14px 35px rgba(0,0,0,.3)); }
+.hero-title { margin-top:34px; max-width:650px; }
+.hero-title h1 { font-size:70px; color:#fff; }
+.hero-title .gold { color:var(--oy-gold); }
+.hero-copy { margin-top:20px; color:rgba(255,255,255,.72); max-width:520px; font-size:18px; }
+.hero-products { height:620px; display:flex; align-items:flex-end; justify-content:center; gap:-20px; opacity:.94; }
+.hero-products img { height:520px; width:auto; object-fit:contain; margin-left:-42px; filter:drop-shadow(0 20px 35px rgba(0,0,0,.45)); }
+.badge-row { display:flex; flex-wrap:wrap; gap:10px; margin-top:25px; }
+.badge { border:1px solid rgba(212,163,115,.55); color:var(--oy-gold); padding:9px 13px; border-radius:2px; font-size:10px; }
+/* Slide 2 */
+.header { display:flex; justify-content:space-between; align-items:flex-start; gap:30px; margin-bottom:30px; }
+.header .sub { max-width:440px; font-size:15px; line-height:1.45; color:var(--muted); padding-top:10px; }
+.pricing-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:26px; }
+.price-card { min-height:330px; background:#fff; border-top:8px solid var(--orange); padding:34px 30px; display:flex; flex-direction:column; justify-content:space-between; box-shadow:0 8px 35px rgba(49,49,49,.055); }
+.price-card.featured { background:var(--charcoal); color:#fff; transform:translateY(-8px); border-top-color:var(--oy-gold); }
+.offer { font-family:var(--cond); font-size:78px; line-height:.85; color:var(--orange); letter-spacing:.01em; }
+.featured .offer { color:var(--oy-gold); }
+.card-desc { font-size:18px; line-height:1.4; margin-top:22px; }
+.iconline { display:flex; align-items:center; gap:14px; color:inherit; }
+.icon { width:42px; height:42px; border:2px solid currentColor; opacity:.55; display:grid; place-items:center; font-size:20px; }
+.sku-band { margin-top:42px; padding:20px 24px; background:var(--linen); border-left:5px solid var(--orange); display:grid; grid-template-columns: 150px 1fr; gap:18px; align-items:center; }
+.sku-list { font-size:14px; line-height:1.7; color:var(--muted); }
+/* Slide 3 */
+.bundle-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; height:650px; margin-top:22px; }
+.bundle-card { background:#fff; padding:26px 28px 22px; display:grid; grid-template-rows:auto 230px auto; gap:16px; border-top:8px solid; position:relative; overflow:hidden; }
+.bundle-card.green { border-color:var(--botanical); } .bundle-card.pav { border-color:var(--pav); }
+.bundle-copy h2 { font-size:31px; margin:5px 0 10px; }
+.bundle-copy p { font-size:15.5px; line-height:1.38; color:#494743; }
+.product-stage { background:var(--linen); display:flex; align-items:center; justify-content:center; gap:10px; padding:14px; min-height:0; overflow:hidden; }
+.product-stage img { max-height:215px; max-width:46%; object-fit:contain; filter:drop-shadow(0 12px 18px rgba(0,0,0,.18)); }
+.product-stage .wide { max-width:75%; }
+.frame { border-top:1px solid var(--border); padding-top:14px; }
+.frame strong { display:block; font-size:18px; margin-bottom:8px; }
+.frame span { font-size:13px; color:var(--muted); line-height:1.4; display:block; }
+.footnote { position:absolute; left:72px; right:72px; bottom:68px; padding:13px 18px; background:rgba(255,255,255,.55); border-left:4px solid var(--green); color:var(--muted); }
+/* Slide 4 */
+.ezop { background:var(--linen); }
+.ezop .header { margin-bottom:18px; }
+.ezop-grid { display:grid; grid-template-columns:1fr 1fr; gap:22px; height:650px; }
+.cocktail { background:var(--paper); border-top:7px solid var(--hospitality); padding:22px 24px; display:flex; flex-direction:column; min-height:0; }
+.cocktail h2 { color:var(--hospitality); font-size:30px; }
+.build { margin:14px 0 10px; display:grid; gap:5px; font-size:13px; color:#444; }
+.build-row { display:grid; grid-template-columns:62px 1fr; gap:12px; }
+.build-row b { font-weight:800; color:var(--hospitality); }
+.method { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:8px 0 12px; }
+.note { font-size:12.2px; line-height:1.38; color:var(--muted); }
+.gp { width:100%; border-collapse:collapse; margin-top:auto; font-size:12.5px; }
+.gp th,.gp td { padding:7px 7px; border-bottom:1px solid var(--border); text-align:right; }
+.gp th:first-child,.gp td:first-child { text-align:left; padding-left:0; }
+.gp th { font-size:10px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); }
+.gp .rec { background:rgba(212,163,115,.18); } .gp .good { color:var(--gp); font-weight:800; }
+.proof { position:absolute; left:72px; right:72px; bottom:68px; display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.proof div { text-align:center; padding:10px; border-top:1px solid rgba(123,82,48,.25); font-size:11px; color:var(--muted); }
+/* Slide 5 */
+.cta { display:grid; grid-template-columns:.85fr 1.15fr; gap:42px; align-items:center; height:100%; }
+.cta h1 { font-size:78px; color:var(--oy-gold); }
+.contact-card { background:rgba(255,255,255,.07); border-left:6px solid var(--oy-gold); padding:38px 42px; }
+.contact-card .row { padding:16px 0; border-bottom:1px solid rgba(255,255,255,.12); display:grid; grid-template-columns:110px 1fr; gap:16px; align-items:center; }
+.contact-card .row:last-child { border-bottom:none; }
+.contact-card .value { font-size:24px; font-weight:700; color:#fff; }
+.cta-logo { width:390px; opacity:.92; margin-top:28px; }
+.range-strip { position:absolute; left:0; right:0; bottom:0; height:160px; display:flex; justify-content:center; gap:12px; opacity:.09; z-index:1; overflow:hidden; }
+.range-strip img { height:230px; transform:translateY(20px); }
+
+/* v02 QA FIXES */
+section.slide:first-of-type .hero-grid { height:calc(100% - 90px); grid-template-columns: 1fr 360px; gap:70px; padding-bottom:86px; }
+section.slide:first-of-type .hero-title h1 { font-size:58px; max-width:560px; }
+section.slide:first-of-type .hero-products { height:520px; justify-content:center; align-items:center; overflow:visible; }
+section.slide:first-of-type .hero-products img { display:none !important; }
+section.slide:first-of-type .hero-products img:nth-child(2) { display:block !important; height:470px; mix-blend-mode:normal; margin:0; }
+section.slide:first-of-type .badge-row { margin-top:18px; }
+section.slide:first-of-type .footer-ui { bottom:22px; }
+section.slide:first-of-type .hero-logo { width:450px; }
+section.slide:first-of-type .hero-copy { max-width:500px; }
+.bundle-card { grid-template-rows:175px 205px 1fr !important; }
+.bundle-grid { height:590px !important; }
+.frame strong { font-size:17px; }
+.frame span { font-size:12.5px; line-height:1.32; }
+.ezop .header { margin-bottom:12px !important; }
+.ezop-grid { height:535px !important; }
+.cocktail { padding:16px 20px !important; }
+.cocktail h2 { font-size:24px !important; }
+.gp { font-size:11.6px !important; }
+.gp th,.gp td { padding:4px 6px !important; }
+.proof { bottom:56px !important; }
+.proof div { padding:5px 8px !important; font-size:9px !important; }
+
+
+/* requested edits pass */
+.brand-lockup { display:flex; align-items:center; gap:28px; }
+.brand-lockup .hero-logo { width:390px !important; }
+.ggg-lockup { height:155px; width:auto; object-fit:contain; mix-blend-mode:screen; filter:contrast(1.05); }
+section.slide:first-of-type .hero-grid { grid-template-columns: .9fr 1.1fr !important; gap:28px !important; }
+section.slide:first-of-type .hero-products { display:flex !important; height:555px !important; align-items:flex-end !important; justify-content:center !important; gap:0 !important; overflow:visible !important; }
+section.slide:first-of-type .hero-products img { display:block !important; height:395px !important; max-width:150px !important; object-fit:contain !important; margin-left:-26px !important; mix-blend-mode:multiply; filter:drop-shadow(0 20px 28px rgba(0,0,0,.45)) !important; }
+section.slide:first-of-type .hero-products img:nth-child(2), section.slide:first-of-type .hero-products img:nth-child(4) { height:445px !important; mix-blend-mode:normal; }
+.icon { width:54px !important; height:54px !important; padding:10px !important; font-size:21px !important; }
+.product-stage { background:transparent !important; }
+.product-border { border:2px solid currentColor; background:transparent !important; }
+.green-border { color:var(--botanical); }
+.pav-border { color:var(--pav); }
+.product-stage img { mix-blend-mode:multiply; }
+.product-stage img[src^="data:image/png"] { mix-blend-mode:normal; }
+.footnote { font-size:10px; letter-spacing:.12em; }
+.cocktail { border-top-color:var(--pav) !important; }
+.cocktail h2, .build-row b { color:var(--pav) !important; }
+.gp .rec { background:rgba(201,115,106,.16) !important; }
+.cta-logos { display:flex; align-items:center; gap:28px; margin-top:28px; }
+.cta-logo { margin-top:0 !important; width:300px !important; }
+.cta-ggg { height:125px; width:auto; object-fit:contain; mix-blend-mode:screen; }
+.clean-range { opacity:.12 !important; height:135px !important; background:transparent !important; }
+.clean-range img { height:175px !important; transform:translateY(4px) !important; mix-blend-mode:screen; filter:grayscale(.1) contrast(1.2); }
+.clean-range img[src*="png"] { mix-blend-mode:normal; opacity:.8; }
+
+
+/* final visual tightening */
+section.slide:first-of-type { padding-left:84px; padding-right:84px; }
+section.slide:first-of-type .hero-title h1 { font-size:54px !important; max-width:535px !important; }
+section.slide:first-of-type .hero-copy { font-size:17px !important; max-width:535px !important; }
+section.slide:first-of-type .hero-products { gap:2px !important; align-items:flex-end !important; }
+section.slide:first-of-type .hero-products img { height:410px !important; max-width:130px !important; margin-left:-12px !important; mix-blend-mode:normal !important; }
+section.slide:first-of-type .hero-products img:nth-child(2), section.slide:first-of-type .hero-products img:nth-child(3) { height:455px !important; }
+section.slide:first-of-type .hero-products img[src^="data:image/jpeg"] { mix-blend-mode:multiply !important; }
+section.slide:first-of-type .footer-ui { bottom:30px !important; }
+section.slide:nth-of-type(3) .kicker { padding-top:4px; }
+section.slide:nth-of-type(3) .header .sub { padding-top:18px; }
+section.slide:nth-of-type(3) .footnote { bottom:78px !important; left:84px !important; right:84px !important; }
+section.slide:nth-of-type(3) .footer-ui { bottom:30px !important; }
+.clean-range img[src^="data:image/jpeg"] { display:none !important; }
+.clean-range img { mix-blend-mode:normal !important; opacity:.35 !important; filter:none !important; }
+
+
+/* v03 requested edits */
+section.slide:first-of-type .hero-products { justify-content:flex-start !important; padding-left:12px; }
+section.slide:nth-of-type(2) .iconline { min-height:54px; align-items:flex-start !important; }
+section.slide:nth-of-type(2) .icon { display:none !important; }
+section.slide:nth-of-type(3) .product-stage { background:#fff !important; }
+section.slide:nth-of-type(3) .product-stage img { mix-blend-mode:multiply !important; }
+section.slide:nth-of-type(3) .product-stage img[src^="data:image/png"] { mix-blend-mode:normal !important; }
+section.slide:nth-of-type(3) .footnote { left:72px !important; right:auto !important; width:calc((100% - 168px - 24px)/2) !important; bottom:78px !important; }
+
+
+/* v03 tonic transparency fix */
+section.slide:nth-of-type(3) .green-border { gap:24px !important; }
+section.slide:nth-of-type(3) .green-border img[alt="Fever-Tree Mediterranean Tonic"] { mix-blend-mode:normal !important; max-width:38% !important; }
+section.slide:nth-of-type(3) .green-border img[alt="Gingin Gin"] { z-index:2; position:relative; }
+
+@media print {
+  @page { size: A4 landscape; margin:0; }
+  body { overflow:visible; background:#fff; } #deck { position:static; width:100vw; height:auto; max-width:none; max-height:none; box-shadow:none; }
+  .slide { position:relative; opacity:1!important; pointer-events:auto; page-break-after:always; width:100vw; height:100vh; }
+  .nav-left,.nav-right,.progress { display:none!important; }
+}
+</style>
+</head>
+<body>
+<div id="deck">
+<div class="progress" id="progress"></div><div class="nav-left" id="prev"></div><div class="nav-right" id="next"></div>
+
+<section class="slide dark noise active perf-bottom" data-accent="#D4A373">
+  <div class="kicker" style="color:var(--oy-gold);">Est. 2016 · Swan Valley · Western Australia</div>
+  <div class="hero-grid">
+    <div>
+      <div class="brand-lockup"><img class="hero-logo" src="Assets/deck-optimized/oy-logo-white.png" alt="Old Youngs logo"><img class="ggg-lockup" src="Assets/deck-optimized/ggg-logo.png" alt="Gingin Gin logo"></div>
+      <div class="hero-title"><h1>Premium WA spirits <span class="gold">built to move.</span></h1></div>
+      <p class="hero-copy">Trade deals for independent retail and venues, premium spirits, simple mechanics, and sensational cocktails that produce great margins.</p>
+      <div class="badge-row">
+        <div class="badge smallcaps">ALM</div><div class="badge smallcaps">Liquid Mix</div><div class="badge smallcaps">Off-premise + On-premise</div>
+      </div>
+    </div>
+    <div class="hero-products"><img src="Assets/deck-optimized/pure-vodka.png" alt="Pure No.1 Vodka"><img src="Assets/deck-optimized/pavlova-bottle.png" alt="Pavlova Vodka"><img src="Assets/deck-optimized/gingin-bottle.png" alt="Gingin Gin"><img src="Assets/deck-optimized/gin-1829.png" alt="1829 Gin"></div>
+  </div>
+  <div class="footer-ui"><div class="footer">Australian Distilling Pty Ltd</div><div class="counter">01 / 05</div></div>
+</section>
+
+<section class="slide" data-accent="#F36E33">
+  <div class="header"><div><div class="kicker" style="color:var(--orange);">Retail pricing offers</div><h1>Trade Pricing · 2026</h1></div><p class="sub">Available across ALM and Liquid Mix. All prices ex-GST. No complicated buy-in story — just a clean step-up incentive.</p></div>
+  <div class="pricing-grid">
+    <div class="price-card"><div><div class="iconline"><div class="label muted">Single Bottle</div></div><div class="offer">5%</div><h2>off list</h2></div><p class="card-desc">Any single bottle purchase across all Old Youngs SKUs.</p></div>
+    <div class="price-card featured"><div><div class="iconline"><div class="label" style="color:rgba(255,255,255,.7);">Carton Purchase</div></div><div class="offer">10%</div><h2>off list</h2></div><p class="card-desc">Any single carton order. Any SKU or mixed. Best entry point for first order.</p></div>
+    <div class="price-card"><div><div class="iconline"><div class="label muted">Multi-Carton</div></div><div class="offer">12%</div><h2>off list</h2></div><p class="card-desc">Two or more cartons. Any SKU combination, mixed orders welcome.</p></div>
+  </div>
+  <div class="sku-band"><div class="label">SKUs in scope</div><div class="sku-list">Pure No.1 Vodka 700ml · Pavlova Vodka 700ml · Smoked Vodka 700ml · Gingin Gin 700ml · 1829 Gin 700ml · Six Seasons Gin 700ml · Common Gin 700ml</div></div>
+  <div class="footnote smallcaps">Contact Benni to order · benni@oldyoungs.com.au · 0413 001 933</div>
+  <div class="footer-ui"><div class="footer">Australian Distilling Pty Ltd · Benni Steele © 2026</div><div class="counter">02 / 05</div></div>
+</section>
+
+<section class="slide" data-accent="#3A5F45">
+  <div class="header"><div><div class="kicker" style="color:var(--botanical);">Retail bundle deals</div><h1>Free mixer inclusions</h1></div><p class="sub">Two simple shelf mechanics — value add for customers, and easy choice.</p></div>
+  <div class="bundle-grid">
+    <div class="bundle-card green">
+      <div class="bundle-copy"><div class="label" style="color:var(--botanical);">Gingin Gin 700ml</div><h2>Buy a carton. Get a carton free.</h2><p>Purchase 1 carton Gingin Gin → receive 1 carton Fever-Tree Mediterranean Tonic 500ml FREE.</p></div>
+      <div class="product-stage product-border green-border"><img src="Assets/deck-optimized/gingin-bottle.png" alt="Gingin Gin"><img src="Assets/deck-optimized/ft-med-tonic.png" alt="Fever-Tree Mediterranean Tonic"></div>
+      <div class="frame"><strong>Sub-$100 shelf price with free premium mixer included</strong><span>Gingin Gin + Fever-Tree Mediterranean Tonic — the classic WA gin & tonic.</span></div>
+    </div>
+    <div class="bundle-card pav">
+      <div class="bundle-copy"><div class="label" style="color:var(--pav);">Pavlova Vodka 700ml</div><h2>Buy a carton. Get a carton free.</h2><p>Purchase 1 carton Pavlova Vodka → receive 1 carton Fever-Tree Mango & Passionfruit 500ml FREE.</p></div>
+      <div class="product-stage product-border pav-border"><img class="wide" src="Assets/deck-optimized/pav-ft-bundle.png" alt="Pavlova Vodka Fever-Tree bundle"></div>
+      <div class="frame"><strong>Ready-made cocktail pairing — Pash Pash serve built in</strong><span>45ml Pavlova Vodka · 100ml Fever-Tree Mango & Passionfruit · soda · ice · garnish.</span></div>
+    </div>
+  </div>
+  <div class="footnote smallcaps">Call or email Benni to get the numbers for your store · benni@oldyoungs.com.au · 0413 001 933</div>
+  <div class="footer-ui"><div class="footer">Australian Distilling Pty Ltd · Benni Steele © 2026</div><div class="counter">03 / 05</div></div>
+</section>
+
+<section class="slide ezop" data-accent="#C9736A">
+  <div class="header"><div><div class="kicker" style="color:var(--hospitality);">On Premise · EZOP</div><h1>Featured Cocktail Program</h1></div><p class="sub">Pavlova Vodka · Swan Valley. Two serves. Zero complexity. Margin that works. Built for venues where staff time is short.</p></div>
+  <div class="ezop-grid">
+    <div class="cocktail"><div><h2>Pash Pash</h2><div class="label muted">Pavlova Vodka · Swan Valley</div></div>
+      <div class="build"><div class="build-row"><b>45ml</b><span>Old Youngs Pavlova Vodka</span></div><div class="build-row"><b>100ml</b><span>Fever-Tree Mango & Passionfruit</span></div><div class="build-row"><b>dash</b><span>Soda water</span></div><div class="build-row"><b>—</b><span>Ice & passionfruit garnish</span></div></div>
+      <div class="method"><p class="note"><b>Method:</b> Build over ice in a rocks glass. Add vodka, top with Fever-Tree. Add soda and garnish.</p><p class="note"><b>Flavour:</b> Tropical and indulgent — vanilla cream, ripe passionfruit, clean finish.</p></div>
+      <table class="gp"><thead><tr><th>Metric</th><th class="rec">4+1 deal</th><th>12% off</th></tr></thead><tbody><tr><td>Sell price</td><td class="rec">$18</td><td>$18</td></tr><tr><td>GP / serve</td><td class="rec good">$13.56</td><td class="good">$13.23</td></tr><tr><td>Gross margin</td><td class="rec good">75.3%</td><td class="good">73.5%</td></tr><tr><td>Liquid COGS</td><td class="rec">$4.44</td><td>$4.77</td></tr><tr><td>Bottle cost</td><td class="rec">$51.57</td><td>$56.72</td></tr><tr><td>Discount</td><td class="rec">≈20%</td><td>12%</td></tr></tbody></table>
+    </div>
+    <div class="cocktail"><div><h2>The Pavlova Sugar Sour</h2><div class="label muted">Higher GP · A little more work</div></div>
+      <div class="build"><div class="build-row"><b>30ml</b><span>Old Youngs Pavlova Vodka</span></div><div class="build-row"><b>15ml</b><span>Giffard Watermelon Syrup</span></div><div class="build-row"><b>15ml</b><span>Supasawa</span></div><div class="build-row"><b>—</b><span>Soda water top & ice</span></div></div>
+      <div class="method"><p class="note"><b>Method:</b> Build over ice in a rocks glass. Add vodka, watermelon syrup and Supasawa. Top with soda.</p><p class="note"><b>Flavour:</b> Playful and refreshing — sweet watermelon with bright citrus lift.</p></div>
+      <table class="gp"><thead><tr><th>Metric</th><th class="rec">4+1 deal</th><th>12% off</th></tr></thead><tbody><tr><td>Sell price</td><td class="rec">$18</td><td>$18</td></tr><tr><td>GP / serve</td><td class="rec good">$14.99</td><td class="good">$14.77</td></tr><tr><td>Gross margin</td><td class="rec good">83.3%</td><td class="good">82.1%</td></tr><tr><td>Liquid COGS</td><td class="rec">$3.01</td><td>$3.23</td></tr><tr><td>Bottle cost</td><td class="rec">$51.57</td><td>$56.72</td></tr><tr><td>Discount</td><td class="rec">≈20%</td><td>12%</td></tr></tbody></table>
+    </div>
+  </div>
+  <div class="proof smallcaps"><div>160+ Awards</div><div>2× Craft Producer of the Year</div><div>Swan Valley · WA</div></div>
+  <div class="footer-ui"><div class="footer">Australian Distilling Pty Ltd · Benni Steele © 2026</div><div class="counter">04 / 05</div></div>
+</section>
+
+<section class="slide dark noise" data-accent="#D4A373">
+  <div class="range-strip clean-range"><img src="Assets/deck-optimized/pure-vodka.png" alt="Pure"><img src="Assets/deck-optimized/pavlova-bottle.png" alt="Pavlova"><img src="Assets/deck-optimized/gingin-bottle.png" alt="Gingin"><img src="Assets/deck-optimized/gin-1829.png" alt="1829"><img src="Assets/deck-optimized/six-seasons.jpg" alt="Six Seasons"></div>
+  <div class="cta">
+    <div><div class="kicker" style="color:var(--oy-gold);">Next step</div><h1>Let’s get you liquid.</h1><p class="hero-copy">Old Youngs is available now through ALM and Liquid Mix. Pick the SKU, pick the mechanic, and write the order while the margin story is still warm.</p><div class="cta-logos"><img class="cta-logo" src="Assets/deck-optimized/oy-logo-white.png" alt="Old Youngs logo"><img class="cta-ggg" src="Assets/deck-optimized/ggg-logo.png" alt="Gingin Gin logo"></div></div>
+    <div class="contact-card">
+      <div class="row"><div class="label muted">Name</div><div class="value">Benni Steele</div></div>
+      <div class="row"><div class="label muted">Role</div><div class="value">Sales and Marketing Manager</div></div>
+      <div class="row"><div class="label muted">Email</div><div class="value">benni@oldyoungs.com.au</div></div>
+      <div class="row"><div class="label muted">Phone</div><div class="value">0413 001 933</div></div>
+      <div class="row"><div class="label muted">Web</div><div class="value">oldyoungs.com.au</div></div>
+      <div class="badge-row"><div class="badge smallcaps">Liquid Mix</div><div class="badge smallcaps">ALM</div></div>
+    </div>
+  </div>
+  <div class="footer-ui"><div class="footer">Australian Distilling Pty Ltd · Benni Steele © 2026</div><div class="counter">05 / 05</div></div>
+</section>
+</div>
+<script>
+const slides=[...document.querySelectorAll('.slide')]; const progress=document.getElementById('progress'); let idx=Number(new URLSearchParams(location.search).get('slide')||'1')-1;
+function show(i){ idx=Math.max(0,Math.min(slides.length-1,i)); slides.forEach((s,n)=>s.classList.toggle('active',n===idx)); progress.style.width=((idx+1)/slides.length*100)+'%'; progress.style.background=slides[idx].dataset.accent||'#F36E33'; }
+document.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'||e.key===' ') show(idx+1); if(e.key==='ArrowLeft') show(idx-1); });
+document.getElementById('next').onclick=()=>show(idx+1); document.getElementById('prev').onclick=()=>show(idx-1); show(idx);
+</script>
+</body>
+</html>
